@@ -1,0 +1,64 @@
+{
+  "name": "pomodoro-cafe",
+  "displayName": "Pomodoro Café",
+  "description": "Pomodoro com uma xícara de café que esvazia enquanto você foca. Quando ela seca, começa o descanso.",
+  "version": "0.1.0",
+  "publisher": "yuliarodrigues",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": { "type": "git", "url": "" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "cafe", "title": "Pomodoro Café", "icon": "media/cafe.svg" }
+      ]
+    },
+    "views": {
+      "cafe": [{ "type": "webview", "id": "cafe.painel", "name": "Xícara", "icon": "media/cafe.svg" }]
+},
+    "commands": [
+      { "command": "cafe.iniciar", "title": "Pomodoro Café: Iniciar/Pausar" },
+      { "command": "cafe.pausar", "title": "Pomodoro Café: Pausar/Continuar" },
+      { "command": "cafe.reiniciar", "title": "Pomodoro Café: Reiniciar" }
+    ],
+    "configuration": {
+      "title": "Pomodoro Café",
+      "properties": {
+        "cafe.minutosFoco": { "type": "number", "default": 25, "description": "Minutos de foco (tempo que a xícara leva para secar)" },
+        "cafe.minutosDescanso": { "type": "number", "default": 5, "description": "Minutos do descanso curto" },
+
+        "cafe.minutosDescansoLongo": { "type": "number", "default": 15, "description": "Minutos do descanso longo" },
+        "cafe.ciclosParaDescansoLongo": { "type": "number", "default": 2, "description": "Quantas xícaras até um descanso longo" },
+        "cafe.alertaModal": { "type": "boolean", "default": true, "description": "Mostrar um aviso em destaque (janela) quando a xícara secar" },
+        "cafe.som": { "type": "boolean", "default": true, "description": "Tocar um som quando a xícara secar" }
+      }
+    }
+  },
+
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
