@@ -6,7 +6,7 @@
   "publisher": "yuliarodrigues",
   "license": "MIT",
   "icon": "media/icon.png",
-  "repository": { "type": "git", "url": "" },
+  "repository": { "type": "git", "url": "https://github.com/yuliaardrigues/my-extesion.git" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Other"],
   "main": "./out/extension.js",
